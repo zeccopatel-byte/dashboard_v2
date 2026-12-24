@@ -1531,8 +1531,8 @@ class Component extends DCLogic {
     for (let i = 0; i < n; i++) { S.vel[i] += ((tg[i] - S.cur[i]) * 140 - S.vel[i] * 13) * dt; S.cur[i] += S.vel[i] * dt; if (Math.abs(S.vel[i]) > 1e-4 || Math.abs(tg[i] - S.cur[i]) > 1e-4) mv = true; }
     const swT = this.state.on ? 1 : 0; S.swv += ((swT - S.sw) * 60 - S.swv * 11) * dt; S.sw += S.swv * dt; if (Math.abs(S.swv) > 1e-4 || Math.abs(swT - S.sw) > 1e-3) mv = true;
     const d = Math.min(2, devicePixelRatio || 1), W = Math.round(el.clientWidth * d), H = Math.round(el.clientHeight * d); if (!W || !H) return;
-    const key = W + 'x' + H + sp.colors.join() + sp.hi;
-    if (!mv && key === S.key) return; S.key = key; if (el.width !== W || el.height !== H) { el.width = W; el.height = H; }
+    const key = W + 'x' + H + sp.colors.join() + sp.hi + (document.documentElement.dataset.avTheme || '');
+    if (!mv && key === S.key && S.el === el) return; S.key = key; S.el = el; if (el.width !== W || el.height !== H) { el.width = W; el.height = H; }
     const ctx = el.getContext('2d'); ctx.clearRect(0, 0, W, H);
     const cx = W / 2, cy = H / 2, ro = Math.min(W, H) * .48, rw = ro * .2, rm = ro - rw / 2, gap = sp.grad ? 0 : .01, TAU = Math.PI * 2, light = document.documentElement.dataset.avTheme === 'light';
     const sum = S.cur.reduce((a, b) => a + Math.max(0, b), 0) || 1, cum = []; let acc = 0; for (const f of S.cur) { cum.push(acc); acc += Math.max(0, f) / sum; }
