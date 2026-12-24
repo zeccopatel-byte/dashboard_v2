@@ -312,7 +312,7 @@
                 </button>
               </sc-for>
             </div>
-            <sc-if value="{{ pf.none }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:clamp(1rem,3.4vw,1.5rem);text-align:center;font-size:14px;color:var(--t2);border:1px dashed var(--b1);border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:12px"><span aria-hidden="true" style="display:block;width:80px;height:80px;border-radius:16px;background:#F2F1ED url('assets/mascots-v4/magnifier.png') center / cover no-repeat"></span>No clients match.</p></sc-if>
+            <sc-if value="{{ pf.none }}" hint-placeholder-val="{{ false }}"><div class="av-empty"><img class="av-empty__art" src="assets/mascots-v4/magnifier.png" alt=""><h3 class="av-empty__title">No clients match</h3><p class="av-empty__text">Try another name, or clear the search and filter.</p><button class="av-btn av-btn--secondary" onClick="{{ pf.clear }}">Clear search</button></div></sc-if>
           </div>
         </section>
       </sc-if>
@@ -517,6 +517,13 @@
         </section>
       </sc-if>
 
+      <sc-if value="{{ pgEmpty }}" hint-placeholder-val="{{ false }}">
+        <section data-screen-label="Empty page" style="display:flex;flex-direction:column;gap:clamp(1.25rem,3vw,1.5rem)">
+          <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)">{{ pg.eyebrow }}</span><h1 style="margin:0;font-size:clamp(28px,3vw,36px);font-weight:600;letter-spacing:-0.03em;line-height:1.05">{{ pg.page }}</h1><p style="margin:0;font-size:15px;color:var(--t2);text-wrap:pretty">{{ pg.sub }}</p></div>
+          <div class="av-empty av-empty--page"><img class="av-empty__art" src="{{ pg.img }}" alt=""><div class="av-empty__body"><span class="av-empty__eyebrow">Get started</span><h2 class="av-empty__title">{{ pg.title }}</h2><p class="av-empty__text">{{ pg.text }}</p><ol class="av-empty__steps"><sc-for list="{{ pg.steps }}" as="x" hint-placeholder-count="3"><li class="av-empty__step"><b>{{ x.t }}</b><span>{{ x.d }}</span></li></sc-for></ol><div class="av-empty__actions"><button class="av-btn av-btn--primary" onClick="{{ pg.act }}">{{ pg.cta }}</button><button class="av-btn av-btn--secondary" onClick="{{ pg.exit }}">View Production Demo</button></div></div></div>
+        </section>
+      </sc-if>
+
       <sc-if value="{{ needEmpty }}" hint-placeholder-val="{{ false }}">
         <section data-screen-label="Empty account" style="display:flex;flex-direction:column;gap:clamp(1.25rem,3vw,1.5rem)">
           <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)">{{ empty.eyebrow }}</span><h1 style="margin:0;font-size:clamp(28px,3vw,36px);font-weight:600;letter-spacing:-0.03em;line-height:1.05">{{ empty.page }}</h1></div>
@@ -688,7 +695,7 @@
                 <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:15px;font-weight:500;line-height:1.4;text-wrap:pretty">{{ b.title }}</span><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:12px;color:var(--t3)"><span style="font-family:'JetBrains Mono',monospace;color:var(--ora)">{{ b.cve }}</span><span>{{ b.svc }}</span><span>{{ b.date }}</span><span style="font-family:'JetBrains Mono',monospace">{{ b.id }}</span><sc-if value="{{ b.affects }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:rgba(31,221,255,.1);color:var(--ion)">Affects Production Demo</span></sc-if></div></div>
                 <a href="{{ b.url }}" target="_blank" rel="noopener" aria-label="Open bulletin" title="Open bulletin" style="width:36px;height:36px;border-radius:999px;border:1px solid var(--b3);display:flex;align-items:center;justify-content:center;color:var(--t2)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ ic.ext }}"></path></svg></a>
               </div>
-            </sc-for>
+            </sc-for><sc-if value="{{ bNone }}" hint-placeholder-val="{{ false }}"><div class="av-empty" style="margin:16px"><img class="av-empty__art" src="assets/mascots-v4/shield.png" alt=""><h3 class="av-empty__title">No advisories match</h3><p class="av-empty__text">Nothing matches this search. Clear it to see every advisory for your stack.</p><button class="av-btn av-btn--secondary" onClick="{{ bClear }}">Clear search</button></div></sc-if>
           </div>
         </section>
       </sc-if>
@@ -748,7 +755,8 @@
                 </div>
                 <div><button onClick="{{ saveNotif }}" style="height:40px;padding:0 20px;border-radius:999px;border:0;background:var(--cta);color:#FFFFFF;font-size:14px;font-weight:600;cursor:pointer" style-hover="filter:brightness(1.08)">Save changes</button></div>
               </sc-if>
-              <sc-if value="{{ setAccount }}" hint-placeholder-val="{{ false }}">
+              <sc-if value="{{ setAcctEmpty }}" hint-placeholder-val="{{ false }}"><div class="av-empty"><img class="av-empty__art" src="assets/mascots-v4/bucket.png" alt=""><h3 class="av-empty__title">No cloud account connected</h3><p class="av-empty__text">Account details, coverage and the option to move it to another client show up here once an account is connected.</p><button class="av-btn av-btn--primary" onClick="{{ openConnect }}">Connect account</button></div></sc-if>
+              <sc-if value="{{ setAcctReal }}" hint-placeholder-val="{{ false }}">
                 <div style="position:relative;background:var(--c0);border:1px solid var(--b0);border-radius:14px;padding:clamp(1rem,3vw,1.25rem);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;isolation:isolate;overflow:hidden"><div aria-hidden="true" style="position:absolute;right:0;top:0;width:200px;height:150px;background:url(assets/patterns/line-weave-white.svg) right top / 36px auto;opacity:.5;-webkit-mask-image:radial-gradient(100% 100% at 100% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(100% 100% at 100% 0%,#000 0%,transparent 70%);pointer-events:none;z-index:-1;filter:var(--patf)"></div><sc-for list="{{ acctInfo }}" as="g" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:12px;color:var(--t3)">{{ g.k }}</span><span style="font-size:14px;font-family:{{ g.font }};overflow-wrap:anywhere">{{ g.v }}</span></div></sc-for></div>
                 <div style="position:relative;background:var(--c0);border:1px solid var(--b0);border-radius:14px;padding:clamp(1rem,3vw,1.25rem);display:flex;flex-wrap:wrap;align-items:center;gap:16px;isolation:isolate;overflow:hidden"><div aria-hidden="true" style="position:absolute;right:0;top:0;width:200px;height:150px;background:url(assets/patterns/line-weave-white.svg) right top / 36px auto;opacity:.5;-webkit-mask-image:radial-gradient(100% 100% at 100% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(100% 100% at 100% 0%,#000 0%,transparent 70%);pointer-events:none;z-index:-1;filter:var(--patf)"></div><div style="flex:1;min-width:min(100%,220px);display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600">Move to another client</span><span style="font-size:13px;color:var(--t3)">Scans and findings stay with the account.</span></div><button onClick="{{ openMove }}" style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--b4);background:transparent;color:var(--t0);font-size:14px;font-weight:500;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ ic.move }}"></path></svg>Move</button></div>
                 <div style="background:var(--c0);border:1px solid rgba(255,75,31,.3);border-radius:14px;padding:clamp(1rem,3vw,1.25rem);display:flex;flex-wrap:wrap;align-items:center;gap:16px"><div style="flex:1;min-width:min(100%,220px);display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600">Disconnect this account</span><span style="font-size:13px;color:var(--t3)">Stops scans and removes it from the client. Past results are kept.</span></div><button onClick="{{ openDisconnect }}" style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,75,31,.4);background:rgba(255,75,31,.08);color:var(--ora);font-size:14px;font-weight:500;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ ic.unplug }}"></path></svg>Disconnect</button></div>
@@ -1578,7 +1586,7 @@ class Component extends DCLogic {
       addClient: () => this.setState({ modal: 'client' }), connect: () => { this.setState({ cxS: 'pick', cxP: null, cxF: {}, cxD: {} }); this.go('connect'); },
       filters: [['all', 'All', all.length], ['att', 'Needs attention', att.length], ['watch', 'Watch', act.filter(r => r.tier === 'watch').length], ['ok', 'Healthy', act.filter(r => r.tier === 'ok').length]].map(([id, label, n]) => { const on = F === id; return { label, n: String(n), on, bg: on ? 'var(--t0)' : 'transparent', fg: on ? 'var(--bg)' : 'var(--t2)', pick: () => this.setState({ pfF: id }) }; }),
       q: st.pfQ || '', onQ: e => this.setState({ pfQ: e.target.value }),
-      cards: list.map(card), none: !list.length
+      cards: list.map(card), none: !list.length, clear: () => this.setState({ pfQ: '', pfF: 'all' })
     };
   }
   orgsData() {
@@ -2239,7 +2247,9 @@ class Component extends DCLogic {
   renderVals() {
     const st = this.state, A = ACCTS[st.acct], on = !!st.on;
     const pages = ['portfolio', 'overview', 'findings', 'identities', 'scans', 'bulletins', 'clients', 'members', 'settings', 'connect', 'connections'];
-    const flags = {}; pages.forEach(p => { flags['is_' + p] = st.page === p; }); flags.pf = st.page === 'portfolio' ? this.pfVals() : {};
+    const flags = {}; pages.forEach(p => { flags['is_' + p] = st.page === p; });
+    const PE = !!st.fresh && ['portfolio', 'clients', 'members', 'bulletins', 'connections'].includes(st.page) && !(st.fpass || {})[st.page];
+    if (PE) flags['is_' + st.page] = false; flags.pgEmpty = PE; flags.pg = PE ? this.pgEmptyVals() : { steps: [] }; flags.pf = st.page === 'portfolio' ? this.pfVals() : {};
     const NAV = [['portfolio', 'All clients', null, 'Organization'], ['clients', 'Manage clients'], ['members', 'Members'], ['overview', 'Overview', null, 'Client'], ['findings', 'Findings', '293'], ['identities', 'Identities'], ['scans', 'Scans'], ['bulletins', 'Bulletins', '3 new', 'Intel'], ['connections', 'Connect', null, 'Workspace'], ['settings', 'Settings']];
     const nav = NAV.map(([id, label, badge, head]) => { const a = st.page === id; return { label, d: IC[id] || IC.overview, head: st.sb ? head : (head ? ' ' : null), hop: st.sb ? 1 : 0, badge: st.sb && !(st.fresh && id === 'findings') ? badge : null, bg: a ? 'linear-gradient(90deg,rgba(31,221,255,.10),rgba(31,221,255,.02))' : 'transparent', sh: a ? 'inset 0 0 0 1px rgba(31,221,255,.18)' : 'none', fg: a ? 'var(--t0)' : 'var(--t2)', ic: a ? '#1FDDFF' : 'var(--t3)', gi: this.navIc(id, a, st.theme === 'light'), gop: 1, gs: 'none', gf: 'none', bbg: id === 'findings' ? 'rgba(255,75,31,.14)' : 'var(--c4)', bfg: id === 'findings' ? 'var(--ora)' : 'var(--t2)', go: () => this.go(id) }; });
     const ctx = { org: st.orgName || 'Avistar Demo Org', client: st.client === 'hci' ? (st.cName || (st.fresh ? 'Brightline Labs' : 'Hydroponic Cloud')) : 'Acme Health', acct: st.fresh ? 'No accounts yet' : A.name, prov: A.prov, logo: st.fresh ? 'none' : LOGO(A.prov, st.theme === 'light'), pbg: PROV[A.prov][0], pfg: TX(PROV[A.prov][1]) };
@@ -2341,6 +2351,22 @@ class Component extends DCLogic {
         acts: (m.acts || []).map((a, i) => ({ label: a.label || (a.code ? 'Fix now' : 'Open'), bg: i === 0 ? 'var(--cta)' : 'transparent', fg: i === 0 ? '#FFFFFF' : 'var(--t0)', bd: i === 0 ? 'var(--cta)' : 'var(--b3)',
           run: () => { if (a.code) { set({ open: false }); this.openFix(a.code, RES.filter(x => x[4].includes(a.code)).map(x => x[0])); } else { this.go(a.page); } } })) }))
     };
+  }
+  pgEmptyVals() {
+    const st = this.state, org = st.orgName || 'Avistar Demo Org', nm = st.cName || 'Brightline Labs', M = n => 'assets/mascots-v4/' + n + '.png';
+    const E = {
+      portfolio: ['All clients', org + ' · No clients yet', 'Every client you manage, ranked by who needs attention first.', 'clipboard', 'Add your first client', 'Each client gets its own score, findings and reports. Add one, connect its cloud accounts, and this page ranks every client by who needs attention first.', 'Add client', () => this.setState({ modal: 'client' }),
+        [['Add a client', 'Name it and pick its industry.'], ['Connect its clouds', 'Read-only access to AWS, Azure or Google Cloud.'], ['Compare clients', 'Scores side by side, worst first.']]],
+      clients: ['Manage clients', org + ' · No clients yet', 'Rename, archive or report on each client.', 'idcard', 'No clients to manage yet', 'Add a client and it shows up here with its accounts, score and status. Rename, archive or generate a report from one table.', 'Add client', () => this.setState({ modal: 'client' }),
+        [['Add a client', 'Name it and pick its industry.'], ['Keep it tidy', 'Rename or archive as clients change.'], ['Report per client', 'Generate a PDF for any client.']]],
+      members: ['Members', org + ' · Just you so far', 'Who can see and change this organization.', 'envelope', 'Invite your team', 'You are the only member. Invite people and give each one only the access they need.', 'Invite member', () => this.setState({ modal: 'invite' }),
+        [['Invite by email', 'They get a link to join this organization.'], ['Pick a role', 'Admin, Analyst or Viewer.'], ['Change it any time', 'Roles and access live on this page.']]],
+      bulletins: ['Bulletins', nm + ' · No accounts connected', 'New threats, matched to your stack.', 'shield', 'No advisories to match yet', 'Avistar reads cloud security advisories and shows the ones that touch the services in your accounts. Connect an account so it knows your stack.', 'Connect account', () => this.setState({ modal: 'connect' }),
+        [['Connect an account', 'So Avistar knows which services you run.'], ['Advisories get matched', 'Each new advisory is checked against your stack.'], ['See what matters', 'With the CVE, affected service and date.']]],
+      connections: ['Connect', org + ' · No AI tools yet', 'One gateway for every AI tool your team uses.', 'key', 'Connect your first AI tool', 'Route Claude, ChatGPT, Cursor and other AI tools through the Avistar gateway to see who uses them, set limits and block risky actions.', 'Set up the gateway', () => this.setState(s => ({ fpass: { ...(s.fpass || {}), connections: 1 } })),
+        [['Pick an AI tool', 'Claude, ChatGPT, Cursor, VS Code and more.'], ['Route it through the gateway', 'One setting per tool or device.'], ['Set the rules', 'Allowed models, limits and blocked actions.']]]
+    }[st.page] || ['', '', '', 'magnifier', '', '', '', () => {}, []];
+    return { page: E[0], eyebrow: E[1], sub: E[2], img: M(E[3]), title: E[4], text: E[5], cta: E[6], act: E[7], steps: E[8].map(([t, d]) => ({ t, d })), exit: () => this.setState({ fresh: false, fpass: {}, cName: 'Hydroponic Cloud', acct: 'aws' }) };
   }
   ovCfg() { const st = this.state, key = 'av.ov.' + this.ovName(); if (st.ovKey === key && st.ovCfg) return st.ovCfg; let c = null; try { c = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {} return c && Array.isArray(c.order) ? c : null; }
   ovName() { const st = this.state; return st.cName || (st.fresh ? 'Brightline Labs' : 'Hydroponic Cloud'); }
@@ -2554,6 +2580,7 @@ class Component extends DCLogic {
     const B = BULS;
     const bq = (st.bq || '').toLowerCase(), mine = st.bTab !== 'all';
     const bulletins = B.filter(b => (!mine || b[6]) && (!bq || (b[1] + b[2] + b[3]).toLowerCase().includes(bq))).map(b => ({ sev: sp(b[0]), title: b[1], svc: b[2], cve: b[3], date: b[4], id: b[5], affects: !!b[6], url: 'https://aws.amazon.com/security/security-bulletins/' }));
+    const bNone = !bulletins.length, bClear = () => this.setState({ bq: '' });
     const roleC = { Admin: ['rgba(31,221,255,.1)', 'var(--ion)'], Operator: ['rgba(255,181,71,.1)', 'var(--amb)'], Viewer: ['var(--c3)', 'var(--t2)'] };
     const M = [['zalak@avistar.ai', 'Admin', 'Oct 13, 2026', 1], ['benjamin.juarezi@gmail.com', 'Admin', 'Aug 26, 2026'], ['andrew@avistar.ai', 'Admin', 'Aug 26, 2026'], ['shawnp@avistar.ai', 'Admin', 'Sep 2, 2026'], ['adonais161994@gmail.com', 'Operator', 'Sep 4, 2026'], ['nathaneal@nogconsults.ca', 'Operator', 'Sep 14, 2026'], ['sabikzer@cyvault.io', 'Operator', 'Sep 15, 2026']].concat(st.invited || []);
     const ev = st.ev || { completed: 1, partial: 1, failed: 1, cancelled: 0 }, email = st.email !== false, rc = st.rcpts || ['security@hydroponic.io'];
@@ -2569,13 +2596,13 @@ class Component extends DCLogic {
       idSum: { pct: Math.round(31 / 48 * 100) + '%', text: 'of identities here are not people: service accounts, access keys and agents. 3 more could not be classified yet.', go: () => { const h = [...document.querySelectorAll('h2')].find(x => x.textContent.includes('Riskiest non-human')); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
       nhis: NHIS.map(([name, kind, owner, used, s, why, ic]) => ({ name, kind, owner, used, why, sev: sp(s), icon: U(this.i3(ic)) })),
       idRuns: [['Oct 13, 2026, 8:41 PM', 'a7ff5457-ca73-4c1e-9d0b-2f61c0a8b1e4', 48, 31, 14, 3], ['Oct 13, 2026, 2:38 PM', 'c5b94a3e-f0a8-41d2-8e77-91b3c2d0e5aa', 48, 31, 14, 3], ['Oct 10, 2026, 2:00 AM', 'b782c226-91ac-4f0e-a3d1-6e2b8c9f7d10', 50, 33, 14, 3]].map(([date, id, t, n, h, u]) => ({ date, id, t, n, h, u })),
-      bulletins, bq: st.bq || '', setBq: e => this.setState({ bq: e.target.value }), refreshB: () => this.toast('Bulletins are up to date'),
+      bulletins, bNone, bClear, bq: st.bq || '', setBq: e => this.setState({ bq: e.target.value }), refreshB: () => this.toast('Bulletins are up to date'),
       bTabs: [['mine', 'Affects me'], ['all', 'All']].map(([id, label]) => { const a = (st.bTab || 'mine') === id; return { label, bg: a ? 'var(--b0)' : 'transparent', fg: a ? 'var(--t0)' : 'var(--t3)', pick: () => this.setState({ bTab: id }) }; }),
       clients: this.pfAll().all.map(({ c, arch, n }, i) => [c[0], 'External', c[1].split(' · ')[0], n, arch ? 'Archived' : 'Active', ['Aug 26, 2026', 'Jul 14, 2026', 'Jun 2, 2026', 'May 19, 2026', 'Apr 8, 2026', 'Mar 30, 2026'][i % 6]]).concat(st.newClients || []).filter(c => !(st.cDel || {})[c[0]]).map(([key, type, ind, n, status0, created]) => { const P = (st.cPatch || {})[key] || {}, name = P.name || key, status = P.status || status0; return { more: e => this.openRm(e, 'c', key, { name, status }), name, type, ind, n, status, created, ini: name[0], sbg: status === 'Active' ? 'rgba(31,221,255,.1)' : 'var(--c3)', sfg: status === 'Active' ? 'var(--ion)' : 'var(--t3)' }; }),
       openClient: () => this.setState({ modal: 'client' }), openInvite: () => this.setState({ modal: 'invite' }),
       members: M.filter(m => !(st.mDel || {})[m[0]]).map(([email, role0, joined, you]) => { const role = (st.mRole || {})[email] || role0, rc = roleC[role] || roleC.Viewer; return { more: e => this.openRm(e, 'm', email, { role, you: !!you, joined }), email, role, joined, you: !!you, ini: email[0].toUpperCase(), rbg: rc[0], rfg: rc[1] }; }),
-      setTabs: [['notif', 'Notifications', 'Scan email alerts'], ['brand', 'Report branding', 'Name, logo, accent'], ['account', 'Cloud account', A.name]].map(([id, label, sub]) => ({ label, sub, bg: stab === id ? 'var(--c2)' : 'transparent', fg: stab === id ? 'var(--t0)' : 'var(--t2)', pick: () => this.setState({ setTab: id }) })),
-      setNotif: stab === 'notif', setAccount: stab === 'account', setBrand: stab === 'brand',
+      setTabs: [['notif', 'Notifications', 'Scan email alerts'], ['brand', 'Report branding', 'Name, logo, accent'], ['account', 'Cloud account', st.fresh ? 'Not connected' : A.name]].map(([id, label, sub]) => ({ label, sub, bg: stab === id ? 'var(--c2)' : 'transparent', fg: stab === id ? 'var(--t0)' : 'var(--t2)', pick: () => this.setState({ setTab: id }) })),
+      setNotif: stab === 'notif', setAccount: stab === 'account', setAcctReal: stab === 'account' && !st.fresh, setAcctEmpty: stab === 'account' && !!st.fresh, setBrand: stab === 'brand',
       emailT: { bg: email ? '#1FDDFF' : 'var(--b3)', x: email ? '21px' : '3px', op: email ? 1 : .45, flip: () => this.setState({ email: !email }) },
       events: [['completed', 'Scan completed', 'Every scanner finished.'], ['partial', 'Partially completed', 'Some scanners did not finish.'], ['failed', 'Scan failed', 'No scanner produced a result.'], ['cancelled', 'Scan cancelled', 'Someone stopped the run.']].map(([k, label, sub]) => ({ label, sub, bd: ev[k] ? 'var(--b3)' : 'var(--b0)', cb: ev[k] ? '#1FDDFF' : 'var(--b4)', cbg: ev[k] ? '#1FDDFF' : 'transparent', cop: ev[k] ? 1 : 0, flip: () => this.setState({ ev: { ...ev, [k]: !ev[k] } }) })),
       rcpt: st.rcpt || '', setRcpt: e => this.setState({ rcpt: e.target.value }), rcptKey: e => { if (e.key === 'Enter') addR(); }, addRcpt: addR,
